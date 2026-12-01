@@ -200,6 +200,7 @@
 <script>
 const SECTIONS = [
   {id:"pinzhong", name:"品种", desc:"本地品种档案 ＋ WHO INN 新化合物库（推荐 RL60—RL96 ＋ 拟议 PL97—PL135 ＋ 早期 OCR，共 12,974 个国际非专利名）；专利登记平台全量快照（1,983 个批准文号、4,283 条专利记录，含化合物/组合物/用途/制剂专利与保护期届满日）＋ 22,176 条专利声明（19,611 条含声明类型）＋ 临床试验登记平台全量快照（37,394 项试验，含申请人、分类分期、目标入组、机构数）；另含药用类精麻目录（2025 年版 131 种，含依据文号与施行日期）与国家药品编码本位码（14 位，162,599 条）；按药品名、专利号、受理号、申请人、登记号、本位码检索。"},
+  {id:"shenbao", name:"注册申报", desc:"CDE「受理品种目录浏览」全量快照 2016—2026 年共 129,853 条受理记录，以及「在审品种目录浏览」在审快照 11,205 条。可按受理号、药品名称、企业、药品类型、申请类型、年度筛选；已接入顶部全局检索。"},
   {id:"canbi", name:"参比制剂", desc:"中国化学仿制药参比制剂目录 ＋ WHO 国际对照药清单（891 条剂型级记录，BE 对照药选择用）；第1—110批正式目录全量索引；第21—112批征求意见/公示稿92期（其中87期含品种明细、涵盖未通过审议品种）；遴选申请与按品种查询入口。"},
   {id:"jicai", name:"集采", desc:"国家组织药品集中带量采购，按三组列示：政策与规则（纲领文件、协议期满接续规则）、批次目录（4+7 试点、联盟扩围、第2—12批及接续结果，含用量/报价汇总）、违规处罚（联采办历次不履约与违规名单公告）。"},
   {id:"yibao", name:"医保", desc:"医保口径三合一：国家医保药品目录（2000—2026 年各版正式目录）、商业健康保险创新药品目录（2025 首版 / 2026 版）、以及历年目录调整的形式审查初步公示与最终通过名单。"},
@@ -1269,7 +1270,7 @@ const crumb = document.getElementById("crumb");
 const search = document.getElementById("search");
 
 function countOf(id){return DATA.filter(d=>d.section===id).length;}
-nav.innerHTML = SECTIONS.map((s,i)=>'<button class="nav-item'+(i===0?' active':'')+'" data-sec="'+s.id+'"><span class="nav-dot"></span><span>'+esc(s.name)+'</span><span class="nav-count">'+(s.id==="canbi"?"110正式/92征求":s.id==="pinzhong"?"本地库":s.id==="linchuang"?"3.7万项":s.id==="shenping"?"4 机构":s.id==="gaohuo"?"68 种":countOf(s.id))+'</span></button>').join('');
+nav.innerHTML = SECTIONS.map((s,i)=>'<button class="nav-item'+(i===0?' active':'')+'" data-sec="'+s.id+'"><span class="nav-dot"></span><span>'+esc(s.name)+'</span><span class="nav-count">'+(s.id==="canbi"?"110正式/92征求":s.id==="pinzhong"?"本地库":s.id==="linchuang"?"3.7万项":s.id==="shenping"?"4 机构":s.id==="gaohuo"?"68 种":s.id==="shenbao"?"13.0万条":countOf(s.id))+'</span></button>').join('');
 
 panels.innerHTML = SECTIONS.map(s=>{
   const intro = s.id==="canbi"
@@ -1323,7 +1324,7 @@ panels.innerHTML = SECTIONS.map(s=>{
       '<div class="grid">'+DATA.filter(d=>d.section==="zhuanli"&&d.type!=="专利检索网站").map(d=>cardHTML(d,false)).join('')+'</div>'
     : s.id==="pinzhong"
     ? '<div class="block-title">全局统一检索<span class="n">一个窗口查询全部本地数据</span></div>'+
-      '<div class="callout plain">左侧导航与下方入口用于<b>分项浏览与高级筛选</b>；此处是<b>唯一综合检索口</b>，一次检索同时覆盖：药品目录明细（参比 / 医保 / 集采 / 基药 / 征求）＋ 专利批准文号 ＋ 专利明细 ＋ 专利声明 ＋ 临床试验 ＋ 审评报告 ＋ 监管年鉴 ＋ 集采中选结果(含价格) ＋ <b>原辅包登记信息（原料药/辅料/包材 43,967 条）</b> ＋ <b>WHO INN 清单（推荐 ＋ 拟议 ＋ 早期共 12,974 个国际非专利名）</b> ＋ <b>药用类精麻目录（131 种）</b> ＋ <b>药品编码本位码（14 位，162,599 条）</b> ＋ <b>高活原料目录（68 个品种，OEB1—5）</b> ＋ 官方文件索引。首次检索会加载全部本地数据包（约 92 MB），之后常驻内存。</div>'+
+      '<div class="callout plain">左侧导航与下方入口用于<b>分项浏览与高级筛选</b>；此处是<b>唯一综合检索口</b>，一次检索同时覆盖：药品目录明细（参比 / 医保 / 集采 / 基药 / 征求）＋ 专利批准文号 ＋ 专利明细 ＋ 专利声明 ＋ 临床试验 ＋ 审评报告 ＋ 监管年鉴 ＋ 集采中选结果(含价格) ＋ <b>原辅包登记信息（原料药/辅料/包材 43,967 条）</b> ＋ <b>WHO INN 清单（推荐 ＋ 拟议 ＋ 早期共 12,974 个国际非专利名）</b> ＋ <b>药用类精麻目录（131 种）</b> ＋ <b>药品编码本位码（14 位，162,599 条）</b> ＋ <b>高活原料目录（68 个品种，OEB1—5）</b> ＋ <b>注册申报（受理 13.0万条 ＋ 在审 1.1万条）</b> ＋ 官方文件索引。首次检索会加载全部本地数据包（约 117 MB），之后常驻内存。</div>'+
       '<div class="pz-bar"><input id="pzq" class="search-input" placeholder="输入药品通用名 / 专利号 / 受理号 / 申请人 / CTR 登记号 / 批准文号，如 乌帕替尼"><button class="link-btn pz-go" data-pz="1">检索</button></div>'+
       '<div id="pzres"><div class="pz-hint">输入关键词回车即可检索全部本地数据；每类结果下方均可跳转到对应板块做高级筛选。</div></div>'+
       '<div class="block-title">原辅包登记检索<span class="n">查原料药 / 辅料 / 包材供应商 · 43,967 条</span></div>'+
@@ -1392,9 +1393,10 @@ panels.innerHTML = SECTIONS.map(s=>{
         {id:"pinzhong",t:"精麻目录检索",d:"131 种药用类麻醉药品与精神药品：管制类别、CAS 号、依据文号、施行日期，判断品种是否受管制。"},
         {id:"pinzhong",t:"药品编码检索",d:"162,599 条国家药品编码本位码（14 位）：按本位码、批准文号、药品名、持有人互查规格与厂家。"},
         {id:"gaohuo",t:"高活原料检索",d:"68 个 OEB1—5 品种：查工程分级、国内原料药登记与制剂文号，立项先算隔离器与三废账。"},
+        {id:"shenbao",t:"注册申报检索",d:"受理品种目录 129,853 条 ＋ 在审快照 11,205 条，按受理号 / 药品 / 企业 / 类型 / 年度筛选。"},
         {id:"pinzhong",t:"回到综合检索",d:"上方唯一综合检索口：一次查询全部本地数据。"}
       ].map(function(x){return '<div class="card"><div class="card-top"><span class="badge info">检索</span></div><h3>'+esc(x.t)+'</h3><p class="desc">'+esc(x.d)+'</p><div class="links"><button class="link-btn" data-goto="'+x.id+'">前往检索 →</button></div></div>';}).join('')+'</div>'+
-      '<div class="callout plain">数据来源：中国上市药品专利信息登记平台（<b>2026-11-25 快照</b>）＋ 药物临床试验登记与信息公示平台（<b>2026-11-26 快照</b>）＋ CDE / EMA / FDA / PMDA 审评报告索引。专利类型与届满日以权利人登记内容为准，非最终法律结论；试验状态与入组数为登记时点自报数据，以平台原文为准。</div>'
+      '<div class="callout plain">数据来源：中国上市药品专利信息登记平台（<b>2026-11-25 快照</b>）＋ 药物临床试验登记与信息公示平台（<b>2026-11-26 快照</b>）＋ CDE / EMA / FDA / PMDA 审评报告索引 ＋ CDE 受理/在审品种目录（2026-12-01）。专利类型与届满日以权利人登记内容为准，非最终法律结论；试验状态与入组数为登记时点自报数据，以平台原文为准。</div>'
     : s.id==="yibao"
     ? '<div class="block-title">医保目录检索<span class="n">15,343 条药品明细 ＋ 31 份文件索引</span></div>'+
       '<div class="callout plain">药品明细来自本地已解析的医保目录附件，可按药品名、规格、企业、英文名检索。<b>医保目录决定统筹基金报销范围</b>，商保创新药目录由商业保险参考使用、医保基金不予支付；形式审查只是进入调整程序的第一道门，不等于最终纳入。</div>'+
@@ -1510,6 +1512,24 @@ panels.innerHTML = SECTIONS.map(s=>{
       '<div id="spPmda"><div class="pz-hint">加载中…</div></div>'+
       '<div class="block-title">在线入口<span class="n">按品种核对原文</span></div>'+
       '<div class="grid">'+DATA.filter(d=>d.section==="shenping").map(d=>cardHTML(d,false)).join('')+'</div>'
+    : s.id==="shenbao"
+    ? '<div class="block-title">注册申报检索<span class="n">受理品种目录 ' + "129,853" + ' 条 · 在审快照 ' + "11,205" + ' 条</span></div>'+
+      '<div class="callout plain"><b>用途：判断一个品种的申报热度与竞争格局。</b>受理品种目录记录<b>每一次被 CDE 接收的注册申请</b>（受理号、药品名称、企业、药品类型、申请类型、受理日期）——同一品种可因新药上市、仿制上市、补充申请、一致性评价等反复出现，<b>受理数 ≠ 品种数</b>，但能直接看出谁在报、报什么、什么时候报。在审品种目录是当前<b>尚未完成审评</b>的申请快照，滚动更新，与受理目录存在交集但不能相减。受理只是形式审查通过、进入审评队列，<b>不代表获批</b>；是否已上市须再用批准文号 / 本位码 / 审评报告核对。</div>'+
+      '<div class="links" style="margin:2px 0 8px"><button class="link-btn" data-open="https://www.cde.org.cn/main/xxgk/listpage/9f9c74c73e0f8f56a8bfbc646055026d">CDE 受理品种目录浏览（官方源页）↗</button><button class="link-btn" data-open="https://www.cde.org.cn/main/xxgk/listpage/9f9c74c73e0f8f56a8bfbc646055026d">CDE 在审品种目录浏览（官方源页）↗</button></div>'+
+      '<div class="tr-bar" style="margin-bottom:6px">'+
+        '<button class="link-btn" id="apTabFull" data-aptab="full">受理目录（2016—2026）</button>'+
+        '<button class="link-btn" id="apTabPending" data-aptab="pending">在审快照（滚动）</button>'+
+      '</div>'+
+      '<div class="tr-bar">'+
+        '<input id="apq" class="search-input" placeholder="受理号 / 药品名称 / 企业名称，如 CYHS / 乌帕替尼 / 恒瑞">'+
+        '<select id="apYear" class="tr-sel"><option value="">全部年度</option></select>'+
+        '<select id="apType" class="tr-sel"><option value="">全部药品类型</option></select>'+
+        '<select id="apApply" class="tr-sel"><option value="">全部申请类型</option></select>'+
+        '<button class="link-btn" data-ap="0">检索</button>'+
+        '<button class="link-btn" data-ap="1">重置</button>'+
+      '</div>'+
+      '<div id="apres"><div class="pz-hint">输入关键词回车即可检索；首次加载约 ' + "25" + ' MB，之后常驻内存。</div></div>'+
+      '<div class="callout plain">数据快照：受理目录 ' + "2026-12-01" + '（2016—2026 逐年全量抓取）＋ 在审快照 ' + "2026-12-01" + '。抓取自 CDE 信息公开栏目，每月 1 号随工作台自动更新。在审清单为时点快照，具体审评进度与结论以 CDE 平台实时查询为准。</div>'
     : s.id==="canbi"
     ? '<div class="block-title">正式参比品种检索<span class="n">6,470 条 · 本地附件解析</span></div>'+
       '<div class="callout plain">仅检索<b>已正式发布</b>的参比制剂品种明细（第1—110批正式目录附件解析结果），可按药品名、规格、企业名称、英文名或批次年份筛选。<b>征求意见稿不等于正式目录</b>，如需查征求意见品种请看下方的第三区块或顶部全局检索。</div>'+
@@ -1555,6 +1575,7 @@ function setSection(id){
   if(id==="shenping" && typeof spLoad==="function") spLoad();
   if(id==="zhuanli" && typeof ztLoad==="function") ztLoad();
   if(id==="pinzhong" && typeof yfbLoad==="function") yfbLoad();
+  if(id==="shenbao" && typeof apLoad==="function") apLoad();
   if(id==="gaohuo" && typeof ghLoad==="function") ghLoad(function(){if(!GH.res)ghRun(false);});
 }
 document.addEventListener("click",e=>{
@@ -1671,16 +1692,16 @@ document.getElementById("clearSearch").addEventListener("click",()=>{
 });
 
 /* ================= 品种档案（本地数据包） ================= */
-var PZ = {loaded:false, loading:false, q:[], p:false, t:false, r:false, j:false, y:false, i:false, m:false, b:false, h:false, miss:[]};
+var PZ = {loaded:false, loading:false, q:[], p:false, t:false, r:false, j:false, y:false, i:false, m:false, b:false, h:false, a:false, ap:false, miss:[]};
 function pzLoad(cb){
   if(PZ.loaded)return cb&&cb();
   if(cb)PZ.q.push(cb);
   if(PZ.loading)return;
   PZ.loading=true;
   var box=document.getElementById("pzres");
-  if(box)box.innerHTML='<div class="pz-hint">正在加载本地数据包（专利 ＋ 临床 ＋ 审评报告 ＋ 集采 ＋ 原辅包 ＋ INN ＋ 精麻目录 ＋ 药品本位码，约 92 MB，首次约需数秒）…</div>';
+  if(box)box.innerHTML='<div class="pz-hint">正在加载本地数据包（专利 ＋ 临床 ＋ 审评报告 ＋ 集采 ＋ 原辅包 ＋ INN ＋ 精麻目录 ＋ 药品本位码 ＋ 注册申报，约 117 MB，首次约需数秒）…</div>';
   var fin=function(){
-    if(!PZ.p||!PZ.t||!PZ.r||!PZ.j||!PZ.y||!PZ.i||!PZ.m||!PZ.b||!PZ.h)return;
+    if(!PZ.p||!PZ.t||!PZ.r||!PZ.j||!PZ.y||!PZ.i||!PZ.m||!PZ.b||!PZ.h||!PZ.a||!PZ.ap)return;
     PZ.loaded=true;PZ.loading=false;
     var f=PZ.q;PZ.q=[];
     f.forEach(function(g){try{g();}catch(e){}});
@@ -1688,7 +1709,7 @@ function pzLoad(cb){
   var packs=[{f:"_local_data/patent_data.js",k:"p"},{f:"_local_data/trial_data.js",k:"t"},{f:"_local_data/report_data.js",k:"r"},{f:"_local_data/jicai_win_data.js",k:"j"},{f:"_local_data/yfb_data.js",k:"y"},
             {f:"_local_data/inn_data.js",k:"i"},
             {f:"_local_data/jingma_data.js",k:"m"},{f:"_local_data/benweima_data.js",k:"b"},
-            {f:"_local_data/hpapi_data.js",k:"h"}];
+            {f:"_local_data/hpapi_data.js",k:"h"},{f:"_local_data/apply_data.js",k:"a"},{f:"_local_data/apply_pending_data.js",k:"ap"}];
   packs.forEach(function(pk){
     var sc=document.createElement("script");
     sc.src=pk.f;
@@ -1732,7 +1753,7 @@ function pzSearch(){
   if(!box)return;
   GS_Q=q;
   if(!q){box.innerHTML='<div class="pz-hint">请输入药品通用名 / 专利号 / 受理号 / 申请人 / CTR 登记号 / 批准文号，一次检索全部本地数据。</div>';return;}
-  box.innerHTML='<div class="pz-hint">正在加载并检索全部本地数据（专利 ＋ 临床 ＋ 审评报告，首次约需数秒）…</div>';
+  box.innerHTML='<div class="pz-hint">正在加载并检索全部本地数据（专利 ＋ 临床 ＋ 审评报告 ＋ 注册申报，首次约需数秒）…</div>';
   pzLoad(function(){
     var D=window.PATENT_DATA||{drugs:[],patents:[],statements:[],meta:{}};
     var T=window.TRIAL_DATA||{rows:[],meta:{}};
@@ -1751,11 +1772,13 @@ function pzSearch(){
     var ghs=(window.HPAPI_DATA&&window.HPAPI_DATA.rows||[]).filter(function(x){return hit(x[0],x[1],x[2],x[6],x[7]);});
     var jms=(window.JINGMA_DATA&&window.JINGMA_DATA.rows||[]).filter(function(x){return hit(x[1],x[2],x[3],x[0],x[4],x[5]);});
     var bwms=(window.BENWEIMA_DATA&&window.BENWEIMA_DATA.rows||[]).filter(function(x){return hit(x[1],x[2],x[3],x[4],x[5],x[6],x[0]);});
+    var aps=(window.APPLY_DATA&&window.APPLY_DATA.rows||[]).filter(function(x){return hit(x[0],x[1],x[2],x[3],x[4],x[5],x[7]);});
+    var apps=(window.APPLY_PENDING_DATA&&window.APPLY_PENDING_DATA.rows||[]).filter(function(x){return hit(x[0],x[1],x[2],x[3],x[4],x[5],x[7]);});
     var links=DATA.filter(function(d){return hit(d.title,d.desc,d.tags,d.source,d.type,d.date);});
-    var total=drugs.length+regs.length+pats.length+stms.length+trs.length+reps.length+anns.length+wins.length+yfbs.length+inns.length+jms.length+bwms.length+ghs.length+links.length;
+    var total=drugs.length+regs.length+pats.length+stms.length+trs.length+reps.length+anns.length+wins.length+yfbs.length+inns.length+jms.length+bwms.length+ghs.length+aps.length+apps.length+links.length;
     var gsf=[["all","全部",total],["drugs","目录明细",drugs.length],["regs","批准文号",regs.length],["pats","专利",pats.length],
       ["stms","声明",stms.length],["trs","临床",trs.length],["reps","审评报告",reps.length],
-      ["anns","监管年鉴",anns.length],["wins","集采中选",wins.length],["yfbs","原辅包",yfbs.length],["inns","INN",inns.length],["jms","精麻",jms.length],["bwms","本位码",bwms.length],["ghs","高活",ghs.length],["links","文件索引",links.length]];
+      ["anns","监管年鉴",anns.length],["wins","集采中选",wins.length],["yfbs","原辅包",yfbs.length],["inns","INN",inns.length],["jms","精麻",jms.length],["bwms","本位码",bwms.length],["ghs","高活",ghs.length],["aps","受理申报",aps.length],["apps","在审品种",apps.length],["links","文件索引",links.length]];
     var h='<div class="gs-sum"><span>关键词「<b>'+pzEsc(q)+'</b>」共命中 <b>'+total+'</b> 条 · 点击类别筛选</span>'+
       gsf.map(function(c){return '<button type="button" class="gsf'+(GS_FILTER===c[0]?" on":"")+(!c[2]&&c[0]!=="all"?" zero":"")+'" data-gsf="'+c[0]+'">'+c[1]+' '+c[2]+'</button>';}).join("")+'</div>';
     if(PZ.miss&&PZ.miss.length)h+='<div class="callout warn">数据包缺失：'+pzEsc(PZ.miss.join("、"))+'，对应类别结果为空。</div>';
@@ -1861,6 +1884,24 @@ function pzSearch(){
             '<td class="meta pz-nw">'+pzEsc(x[7]||"—")+'</td></tr>';
         }),bwms.length>40?40:0,"pinzhong","","bwms");
     }
+    if(aps.length){
+      h+=gsTbl("CDE 受理申报", "受理品种目录 2016—2026 · 受理数不等于品种数", ["受理号","药品名称","企业名称","药品类型","申请类型","受理日期","年度"],
+        aps.slice(0,40).map(function(x){
+          return '<tr><td class="meta pz-nw">'+pzEsc(x[0])+'</td><td class="name">'+pzEsc(x[1])+'</td>'+
+            '<td>'+pzEsc(x[2])+'</td><td class="meta">'+pzEsc(x[3]||"—")+'</td>'+
+            '<td class="meta">'+pzEsc(x[4]||"—")+'</td><td class="meta pz-nw">'+pzEsc(x[5]||"—")+'</td>'+
+            '<td class="meta pz-nw">'+pzEsc(x[7]||"—")+'</td></tr>';
+        }),aps.length>40?40:0,"shenbao","","aps");
+    }
+    if(apps.length){
+      h+=gsTbl("CDE 在审品种", "在审品种目录时点快照 · 滚动更新", ["受理号","药品名称","企业名称","药品类型","申请类型","受理日期","年度"],
+        apps.slice(0,40).map(function(x){
+          return '<tr><td class="meta pz-nw">'+pzEsc(x[0])+'</td><td class="name">'+pzEsc(x[1])+'</td>'+
+            '<td>'+pzEsc(x[2])+'</td><td class="meta">'+pzEsc(x[3]||"—")+'</td>'+
+            '<td class="meta">'+pzEsc(x[4]||"—")+'</td><td class="meta pz-nw">'+pzEsc(x[5]||"—")+'</td>'+
+            '<td class="meta pz-nw">'+pzEsc(x[7]||"—")+'</td></tr>';
+        }),apps.length>40?40:0,"shenbao","","apps");
+    }
     if(anns.length){
       h+=gsTbl("监管年度 / 汇总报告","NMPA / EMA / FDA / PMDA",["机构 / 年份","标题","日期 / 类型","来源"],
         anns.slice(0,30).map(function(r){
@@ -1875,7 +1916,7 @@ function pzSearch(){
             '<td class="meta">'+pzEsc(d.source||d.type||"—")+'</td><td class="meta pz-nw">'+pzEsc(d.date||"—")+'</td></tr>';
         }),links.length>20?20:0,"","","links");
     }
-    h+='<div class="pz-tip">快照：专利 '+pzEsc(D.meta.snapshot||"—")+'；临床 '+pzEsc(T.meta.snapshot||"—")+'；审评报告 '+pzEsc(R.meta.built||"—")+'。专利与声明由申请人/持有人自行登记，试验状态与入组数为登记时点自报值，均以监管平台原文为准。</div>';
+    h+='<div class="pz-tip">快照：专利 '+pzEsc(D.meta.snapshot||"—")+'；临床 '+pzEsc(T.meta.snapshot||"—")+'；审评报告 '+pzEsc(R.meta.built||"—")+'；申报受理 2026-12-01。专利与声明由申请人/持有人自行登记，试验状态与入组数为登记时点自报值，受理不等于获批，均以监管平台原文为准。</div>';
     box.innerHTML=h;
     if(GS_FILTER!=="all"){
       [].forEach.call(box.querySelectorAll("[data-gseg]"),function(g){
@@ -3091,6 +3132,110 @@ document.addEventListener("keydown",function(e){
 document.addEventListener("change",function(e){
   var id=e.target&&e.target.id;
   if(id&&/^(rb|yb|jc|jy)[yt]$/.test(id))bkRun(id.slice(0,-1));
+});
+
+/* ================= 注册申报（独立板块） ================= */
+var AP={f:false,p:false,loading:false,res:null,page:1,size:50,tab:"full",q:[],miss:[]};
+function apLoad(cb){
+  if(cb)AP.q.push(cb);
+  if(AP.f&&AP.p){apFire();return;}
+  if(AP.loading)return;
+  AP.loading=true;
+  var box=document.getElementById("apres");
+  if(box)box.innerHTML='<div class="pz-hint">正在加载 CDE 注册申报数据（受理 ' + "129,853" + ' 条 ＋ 在审 ' + "11,205" + ' 条，约 ' + "25" + ' MB）…</div>';
+  [["apply_data.js","APPLY_DATA","f"],["apply_pending_data.js","APPLY_PENDING_DATA","p"]].forEach(function(it){
+    if(AP[it[2]])return;
+    var sc=document.createElement("script");
+    sc.src="_local_data/"+it[0];
+    sc.onload=function(){AP[it[2]]=true;apFin();};
+    sc.onerror=function(){AP[it[2]]=true;AP.miss.push(it[0]);apFin();};
+    document.head.appendChild(sc);
+  });
+}
+function apFin(){if(!AP.f||!AP.p)return;AP.loading=false;apFire();}
+function apFire(){var q=AP.q;AP.q=[];q.forEach(function(g){try{g();}catch(e){}});}
+function apFill(){
+  var D=window.APPLY_DATA||{meta:{}};
+  var meta=D.meta||{};
+  [["apYear",meta.years,"全部年度","年"],["apType",meta.drugtypes,"全部药品类型",""],
+   ["apApply",meta.applytypes,"全部申请类型",""]].forEach(function(cfg){
+    var el=document.getElementById(cfg[0]);
+    if(!el||el.options.length>1)return;
+    Object.keys(cfg[1]||{}).sort().reverse().forEach(function(k){
+      el.insertAdjacentHTML("beforeend",'<option value="'+pzEsc(k)+'">'+pzEsc(k+cfg[3])+'</option>');
+    });
+  });
+}
+function apTabStyle(){
+  var f=document.getElementById("apTabFull"),p=document.getElementById("apTabPending");
+  [[f,AP.tab==="full"],[p,AP.tab==="pending"]].forEach(function(x){
+    if(!x[0])return;
+    x[0].style.background=x[1]?"#2563eb":"#f8fbff";
+    x[0].style.color=x[1]?"#fff":"#2563eb";
+    x[0].style.borderColor=x[1]?"#2563eb":"#bfdbfe";
+    x[0].style.fontWeight=x[1]?"700":"";
+  });
+}
+function apReady(){
+  var box=document.getElementById("apres");if(!box)return;
+  apFill();apTabStyle();
+  if(AP.res===null)apRun();else apRender();
+}
+function apRun(reset){
+  var box=document.getElementById("apres");if(!box)return;
+  if(reset){
+    ["apq","apYear","apType","apApply"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});
+    AP.res=null;AP.page=1;apReady();return;
+  }
+  if(!AP.f||!AP.p){apLoad(function(){apRun(false);});return;}
+  var isP=AP.tab==="pending";
+  var D=isP?(window.APPLY_PENDING_DATA||{}):(window.APPLY_DATA||{});
+  var qs=((document.getElementById("apq")||{}).value||"").trim().toLowerCase();
+  var yr=(document.getElementById("apYear")||{}).value||"";
+  var ty=(document.getElementById("apType")||{}).value||"";
+  var at=(document.getElementById("apApply")||{}).value||"";
+  AP.res=(D.rows||[]).filter(function(x){
+    if(yr&&x[7]!==yr)return false;
+    if(ty&&x[3]!==ty)return false;
+    if(at&&x[4]!==at)return false;
+    if(qs){var hay=[x[0],x[1],x[2],x[3],x[4],x[5]].join(" ").toLowerCase();if(hay.indexOf(qs)<0)return false;}
+    return true;
+  });
+  AP.page=1;apRender();
+}
+function apRender(){
+  var box=document.getElementById("apres");if(!box||!AP.res)return;
+  var rows=AP.res,pages=Math.ceil(rows.length/AP.size)||1;
+  AP.page=Math.min(Math.max(1,AP.page),pages);
+  var seg=rows.slice((AP.page-1)*AP.size,AP.page*AP.size);
+  var isP=AP.tab==="pending";
+  var D=isP?(window.APPLY_PENDING_DATA||{}):(window.APPLY_DATA||{});
+  var h='<div class="gs-sum"><span>'+(isP?"在审快照":"受理目录")+' · 命中 <b>'+rows.length.toLocaleString("zh-CN")+'</b> 条 · 第 '+AP.page+' / '+pages+' 页</span></div>';
+  if(!seg.length){box.innerHTML=h+'<div class="pz-hint">未命中，请放宽筛选条件或换关键词。</div>';return;}
+  h+='<div class="drugs-wrap"><table class="drugtable"><thead><tr><th>受理号</th><th>药品名称</th><th>企业名称</th><th>药品类型</th><th>申请类型</th><th>受理日期</th><th>年度</th></tr></thead><tbody>';
+  seg.forEach(function(x){
+    h+='<tr><td class="meta pz-nw">'+pzEsc(x[0])+'</td><td class="name">'+pzEsc(x[1])+'</td>'+
+      '<td>'+pzEsc(x[2])+'</td><td class="meta">'+pzEsc(x[3]||"—")+'</td>'+
+      '<td class="meta">'+pzEsc(x[4]||"—")+'</td><td class="meta pz-nw">'+pzEsc(x[5]||"—")+'</td>'+
+      '<td class="meta pz-nw">'+pzEsc(x[7]||"—")+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="tr-bar" style="margin-top:10px">'+
+     '<button class="link-btn" data-appg="prev"'+(AP.page<=1?' disabled':'')+'>上一页</button>'+
+     '<button class="link-btn" data-appg="next"'+(AP.page>=pages?' disabled':'')+'>下一页</button></div>';
+  h+='<div class="pz-tip">快照 '+pzEsc((D.meta&&D.meta.snapshot)||"—")+'。受理不等于获批；在审清单为时点快照，滚动更新。</div>';
+  box.innerHTML=h;
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-aptab]");
+  if(t){e.preventDefault();AP.tab=t.getAttribute("data-aptab");apTabStyle();apRun();return;}
+  var a=e.target.closest("[data-ap]");
+  if(a){e.preventDefault();apRun(a.getAttribute("data-ap")==="1");return;}
+  var pg=e.target.closest("[data-appg]");
+  if(pg&&!pg.disabled){e.preventDefault();AP.page+=(pg.getAttribute("data-appg")==="next"?1:-1);apRender();}
+});
+document.addEventListener("keydown",function(e){
+  if(e.target&&e.target.id==="apq"&&e.key==="Enter"){e.preventDefault();apRun(false);}
 });
 </script>
 
