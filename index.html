@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医药工作台 · 登录</title>
+<style>
+  :root{
+    --accent:#0f766e; --accent-soft:#e6f4f2; --slate:#0f172a;
+    --border:#e2e8f0; --muted:#64748b; --danger:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    background:linear-gradient(160deg,#f0fdfa 0%,#f8fafc 55%,#eef2ff 100%);
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:var(--slate);
+  }
+  .card{
+    width:100%;max-width:420px;background:#fff;border:1px solid var(--border);border-radius:16px;
+    box-shadow:0 12px 40px rgba(15,23,42,.08);padding:36px 34px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .logo{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+  h1{font-size:20px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:13px;margin:8px 0 26px}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  input{
+    width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;font-size:15px;
+    outline:none;transition:border .15s,box-shadow .15s;background:#f8fafc;
+  }
+  input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+  button{
+    width:100%;margin-top:24px;padding:12px;border:0;border-radius:10px;background:var(--accent);
+    color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .15s;
+  }
+  button:hover{opacity:.92}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .err{display:none;margin-top:14px;padding:10px 12px;background:#fef2f2;border:1px solid #fecaca;color:var(--danger);border-radius:9px;font-size:13px}
+  .hint{margin-top:22px;padding-top:16px;border-top:1px dashed var(--border);color:var(--muted);font-size:12px;line-height:1.7}
+  .foot{margin-top:14px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+  <div>
+    <div class="card">
+      <div class="brand">
+        <div class="logo">药</div>
+        <h1>医药工作台</h1>
+      </div>
+      <div class="sub">专利 · 临床 · 原辅包 · 参比制剂 · 集采 · 医保 · 基药 · 高活原料 · 本位码</div>
+      <form id="f" autocomplete="off">
+        <label for="u">用户名</label>
+        <input id="u" type="text" required placeholder="请输入用户名">
+        <label for="p">访问密钥</label>
+        <input id="p" type="password" required placeholder="粘贴管理员发放的 64 位访问密钥">
+        <div class="err" id="err"></div>
+        <button id="btn" type="submit">登 录</button>
+      </form>
+      <div class="hint">
+        · 账号与访问密钥由管理员统一发放（64 位随机串）；遗失请联系管理员重置，不要分享给他人
+        <br>· 登录与使用记录保存在<b>本机浏览器</b>中，管理员可在 admin.html 页查看与导出
+      </div>
+      <div class="foot">医药工作台 静态版 · 数据更新至 2026-12-01</div>
+    </div>
+  </div>
+<script src="access_config.js"></script>
+<script>
+(function(){
+  var f=document.getElementById("f"),u=document.getElementById("u"),
+      p=document.getElementById("p"),btn=document.getElementById("btn"),
+      err=document.getElementById("err");
+
+  function sha256hex(s){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s))
+      .then(function(buf){return Array.prototype.map.call(new Uint8Array(buf),
+        function(b){return ("0"+b.toString(16)).slice(-2);}).join("");});
+  }
+  function showErr(m){err.textContent=m;err.style.display="block";}
+  function jlog(key,un,a,d){
+    try{
+      var L=[];try{L=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){L=[];}
+      L.push({u:un||"",a:a,d:d||"",t:new Date().toISOString()});
+      if(L.length>2000)L=L.slice(-2000);
+      localStorage.setItem(key,JSON.stringify(L));
+    }catch(e){}
+  }
+
+  // 已登录且未过期 → 直接进入
+  try{
+    var exp=parseInt(localStorage.getItem("wb_auth_exp")||"0",10)||0;
+    if(localStorage.getItem("wb_user")&&Date.now()<exp){location.replace("workbench.html");return;}
+  }catch(e){}
+
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    err.style.display="none";
+    var un=(u.value||"").trim(),pw=p.value||"";
+    if(!un||!pw){showErr("请输入用户名和访问密钥");return;}
+    btn.disabled=true;btn.textContent="登录中…";
+    var acc=(window.WB_ACCOUNTS||[]).find(function(a){return a.u===un;});
+    sha256hex((acc?acc.salt:"") + ":" + pw).then(function(h){
+      btn.disabled=false;btn.textContent="登 录";
+      if(!acc||h!==acc.h){showErr("用户名或访问密钥错误");jlog("wb_log_login",un,"登录失败","");return;}
+      try{
+        localStorage.setItem("wb_user",acc.u);
+        localStorage.setItem("wb_name",acc.name||acc.u);
+        localStorage.setItem("wb_role",acc.role||"member");
+        localStorage.setItem("wb_auth_exp",String(Date.now()+7*24*3600*1000));
+        jlog("wb_log_login",acc.u,"登录成功","");
+      }catch(e){}
+      location.replace("workbench.html");
+    }).catch(function(){btn.disabled=false;btn.textContent="登 录";showErr("浏览器不支持安全校验，请换用 Chrome/Edge");});
+  });
+})();
+</script>
+</body>
+</html>
