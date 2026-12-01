@@ -3,185 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>医药工作台 · 管理后台</title>
+<title>医药工作台</title>
 <style>
-  :root{
-    --accent:#0f766e; --accent-soft:#e6f4f2; --slate:#0f172a;
-    --border:#e2e8f0; --muted:#64748b; --danger:#dc2626; --warn:#b45309;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:#f8fafc;color:var(--slate);min-height:100vh}
-  header{
-    background:#fff;border-bottom:1px solid var(--border);padding:14px 28px;
-    display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;
-  }
-  .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
-  h1{font-size:17px}
-  .who{margin-left:auto;font-size:13px;color:var(--muted)}
-  .who b{color:var(--slate)}
-  a.logout{color:var(--accent);text-decoration:none;font-size:13px;margin-left:14px}
-  main{max-width:1080px;margin:26px auto;padding:0 20px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
-  .stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-  .stat .n{font-size:24px;font-weight:700;color:var(--accent)}
-  .stat .t{font-size:12px;color:var(--muted);margin-top:4px}
-  .tabs{display:flex;gap:8px;margin-bottom:14px}
-  .tab{padding:9px 18px;border:1px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;font-size:14px}
-  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  .tools{display:flex;gap:10px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
-  .tools button{padding:7px 14px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-size:13px}
-  .tools button:hover{border-color:var(--accent);color:var(--accent)}
-  .tools .clear{color:var(--danger)}
-  .note{background:#fffbeb;border:1px solid #fde68a;color:var(--warn);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.7;margin-bottom:16px}
-  .tbl-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:560px}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th{position:sticky;top:0;background:#f1f5f9;text-align:left;padding:10px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
-  td{padding:9px 14px;border-bottom:1px solid #f1f5f9;vertical-align:top}
-  tr:hover td{background:#f8fafc}
-  .pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px}
-  .pill.ok{background:var(--accent-soft);color:var(--accent)}
-  .pill.bad{background:#fef2f2;color:var(--danger)}
-  .pill.adm{background:#eef2ff;color:#4338ca}
-  .empty{padding:40px;text-align:center;color:var(--muted);font-size:14px}
-  .members{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-top:22px}
-  .members h2{font-size:15px;margin-bottom:10px}
-  .members p{font-size:13px;color:var(--muted);line-height:1.8}
-  .mem-tbl{margin-top:10px}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 0 40px}
+  body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:32px 36px;max-width:480px;text-align:center;box-shadow:0 8px 30px rgba(15,23,42,.06)}
+  h2{font-size:18px;margin-bottom:12px}
+  p{color:#64748b;font-size:14px;line-height:1.8}
+  a{display:inline-block;margin-top:16px;background:#0f766e;color:#fff;text-decoration:none;padding:10px 20px;border-radius:9px;font-size:14px}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">药</div>
-  <h1>医药工作台 · 管理后台</h1>
-  <div class="who">当前：<b id="who">—</b><a class="logout" href="index.html" id="lo">退出</a></div>
-</header>
-<main>
-  <div class="note">
-    <b>说明（GitHub Pages 静态版）</b>：本页展示的是<b>当前这台电脑的浏览器</b>中保存的登录与使用记录。
-    纯静态网站没有服务器，无法集中收集其他成员电脑上的记录——如需查看某位成员的记录，请由该成员登录后在本页查看并导出发送。
-    登录门槛用于记录与基本管控；数据本身为公开监管数据。
+  <div class="card">
+    <h2>管理后台已迁移至本机</h2>
+    <p>为保障账号与使用记录安全，管理工作已不在公开网站提供。<br>本页不再处理任何账号或日志数据。</p>
+    <a href="index.html">返回工作台登录</a>
   </div>
-
-  <div class="stats">
-    <div class="stat"><div class="n" id="s-logins">0</div><div class="t">登录记录（条）</div></div>
-    <div class="stat"><div class="n" id="s-fails">0</div><div class="t">失败登录（条）</div></div>
-    <div class="stat"><div class="n" id="s-usage">0</div><div class="t">使用记录（条）</div></div>
-    <div class="stat"><div class="n" id="s-members">0</div><div class="t">已发放账号（个）</div></div>
-  </div>
-
-  <div class="tabs">
-    <div class="tab on" data-t="login">登录记录</div>
-    <div class="tab" data-t="usage">使用记录</div>
-    <div class="tab" data-t="members">账号清单</div>
-  </div>
-
-  <div class="tools" id="tools-log">
-    <button id="exp-csv">导出 CSV</button>
-    <button id="exp-json">导出 JSON</button>
-    <button class="clear" id="clr">清空当前记录</button>
-    <span style="font-size:12px;color:var(--muted)" id="range"></span>
-  </div>
-
-  <div class="tbl-wrap" id="wrap"></div>
-
-  <div class="members" id="members-box" style="display:none">
-    <h2>已发放账号</h2>
-    <p>公开站点只保存 <b>access_config.js</b>（64 位随机密钥的加盐哈希，无法爆破）。明文密钥只存在于管理员本机的 <b>admin_private/credentials.js</b>，绝不上传。新增/删除/重置密钥请用本机的密钥管理工具，生成新的 access_config.js 后替换部署即可。</p>
-    <div class="tbl-wrap mem-tbl" id="mem-wrap"></div>
-  </div>
-  <footer>医药工作台 静态版 · 管理后台</footer>
-</main>
-<script src="access_config.js"></script>
-<script>
-(function(){
-  var role=localStorage.getItem("wb_role")||"", user=localStorage.getItem("wb_user")||"";
-  var exp=parseInt(localStorage.getItem("wb_auth_exp")||"0",10)||0;
-  if(role!=="admin"||!user||Date.now()>exp){location.replace("index.html");return;}
-  document.getElementById("who").textContent=user+"（管理员）";
-  document.getElementById("lo").addEventListener("click",function(){
-    localStorage.setItem("wb_auth_exp","0");
-  });
-
-  var cur="login";
-  var TITLES={login:"登录记录",usage:"使用记录"};
-  function read(k){try{return JSON.parse(localStorage.getItem(k)||"[]");}catch(e){return [];}}
-  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function fmt(t){try{return new Date(t).toLocaleString("zh-CN",{hour12:false});}catch(e){return t;}}
-
-  function render(){
-    var wrap=document.getElementById("wrap");
-    if(cur==="members"){
-      document.getElementById("tools-log").style.display="none";
-      document.getElementById("members-box").style.display="block";
-      var accs=window.WB_ACCOUNTS||[];
-      wrap.style.display="none";
-      document.getElementById("mem-wrap").innerHTML=
-        "<table><thead><tr><th>用户名</th><th>显示名</th><th>角色</th><th>本机最近登录</th></tr></thead><tbody>"+
-        accs.map(function(a){
-          var last=read("wb_log_login").filter(function(r){return r.u===a.u&&r.a==="登录成功";}).slice(-1)[0];
-          return "<tr><td><b>"+esc(a.u)+"</b></td><td>"+esc(a.name||"-")+"</td><td>"+
-            (a.role==="admin"?'<span class="pill adm">管理员</span>':'<span class="pill ok">成员</span>')+
-            "</td><td>"+(last?fmt(last.t)+"（本机）":"本机无记录")+"</td></tr>";
-        }).join("")+"</tbody></table>";
-      document.getElementById("s-members").textContent=accs.length;
-      return;
-    }
-    document.getElementById("tools-log").style.display="flex";
-    document.getElementById("members-box").style.display="none";
-    wrap.style.display="block";
-    var rows=read(cur==="login"?"wb_log_login":"wb_log_usage").slice().reverse();
-    document.getElementById("range").textContent="共 "+rows.length+" 条（最近在前）";
-    if(cur==="login"){
-      document.getElementById("s-logins").textContent=read("wb_log_login").filter(function(r){return r.a==="登录成功";}).length;
-      document.getElementById("s-fails").textContent=read("wb_log_login").filter(function(r){return r.a!=="登录成功";}).length;
-    }else{
-      document.getElementById("s-usage").textContent=rows.length;
-    }
-    if(!rows.length){wrap.innerHTML='<div class="empty">暂无记录</div>';return;}
-    var actionPill=function(r){
-      if(r.a==="登录成功")return '<span class="pill ok">成功</span>';
-      if(r.a==="登录失败")return '<span class="pill bad">失败</span>';
-      return esc(r.a);
-    };
-    var body=rows.map(function(r){
-      return "<tr><td style=\"white-space:nowrap\">"+fmt(r.t)+"</td><td><b>"+esc(r.u)+"</b></td><td>"+actionPill(r)+
-        "</td><td>"+esc(r.d||"")+"</td></tr>";
-    }).join("");
-    wrap.innerHTML="<table><thead><tr><th>时间</th><th>用户</th><th>动作</th><th>详情</th></tr></thead><tbody>"+body+"</tbody></table>";
-  }
-
-  document.querySelectorAll(".tab").forEach(function(t){
-    t.addEventListener("click",function(){
-      document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});
-      t.classList.add("on");cur=t.dataset.t;render();
-    });
-  });
-
-  function download(name,text,mime){
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:mime||"text/plain"}));
-    a.download=name;a.click();URL.revokeObjectURL(a.href);
-  }
-  function csvOf(rows){
-    var head="时间,用户,动作,详情\n";
-    return head+rows.map(function(r){return [fmt(r.t),r.u,r.a,(r.d||"")].map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
-  }
-  document.getElementById("exp-csv").addEventListener("click",function(){
-    var rows=read(cur==="login"?"wb_log_login":"wb_log_usage").slice().reverse();
-    download("工作台_"+TITLES[cur]+"_"+Date.now()+".csv",csvOf(rows),"text/csv");
-  });
-  document.getElementById("exp-json").addEventListener("click",function(){
-    var rows=read(cur==="login"?"wb_log_login":"wb_log_usage").slice().reverse();
-    download("工作台_"+TITLES[cur]+"_"+Date.now()+".json",JSON.stringify(rows,null,1),"application/json");
-  });
-  document.getElementById("clr").addEventListener("click",function(){
-    if(confirm("确定清空本机的「"+TITLES[cur]+"」吗？此操作不可恢复。")){
-      localStorage.setItem(cur==="login"?"wb_log_login":"wb_log_usage","[]");render();
-    }
-  });
-  render();
-})();
-</script>
 </body>
 </html>
