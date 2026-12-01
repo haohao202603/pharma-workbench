@@ -207,7 +207,7 @@ const SECTIONS = [
   {id:"jiyao", name:"基药", desc:"国家基本药物目录：现行2026年版与历史2018年版；附 WHO 示范目录 EML / EMLc 各 4 版（国际参考）。"},
   {id:"linchuang", name:"临床", desc:"药物临床试验登记与信息公示平台：本板块内嵌本地全量试验库（37,394 项，2026-11-26 快照；平台公示 37,432 条，本地已按登记号去重），可按关键词、首次公示年份、试验状态、BE/非 BE 筛选并翻页；下方保留试验公示查询、高级查询、化学药 BE 备案、信息统计与企业端登记入口，用于在线核对原文。"},
   {id:"zhuanli", name:"专利", desc:"中国上市药品专利信息登记平台：专利信息公示、专利声明与声明异议，对应药品专利纠纷早期解决机制（专利链接），是仿制/改良立项的专利风险前置判据。内嵌本地专利检索口：可按制剂名 / 批准文号 / 专利号 / 受理号与厂家检索，并按专利类型、专利状态、药品类别、声明类型、届满年份筛选；下方保留平台在线入口用于核对原文。"},
-  {id:"shenping", name:"审评报告", desc:"监管审评报告汇总：NMPA 年度药品审评报告（2012—2025 本地 14 份）＋ 上市药品信息单品种技术审评报告（全量 2,120 条、本地已存 369 份，可按受理号/药品/企业检索）；EMA 年度报告与 EPAR、FDA 年度新药批准汇总、PMDA 業務実績報告書与数値データ集（本地 PDF 可直接点开），各机构另配在线检索入口。"},
+  {id:"shenping", name:"审评报告", desc:"监管审评报告汇总：NMPA 年度药品审评报告（2012—2025 本地 14 份）＋ 上市药品信息单品种技术审评报告（全量 2,120 条、本地 4,235 份 PDF 已存，可按受理号/药品/企业检索）；EMA 年度报告与 EPAR、FDA 年度新药批准汇总、PMDA 業務実績報告書与数値データ集（本地 PDF 可直接点开），各机构另配在线检索入口。"},
   {id:"gaohuo", name:"高活原料", desc:"基于《中国制药工业EHS指南》2025版表4-2与2020版举例页的 68 个明确品种（OEB1—5），逐条交叉 CDE 原料药登记与 NMPA 制剂文号，标注高活/中活/低活；另列 14 类「疑是高活」类别清单与 T/CPEA 001-2025 分级、降级管控规则。指南举例非法定目录，具体 OEB 需企业自评。"}
 ];
 
@@ -1324,7 +1324,7 @@ panels.innerHTML = SECTIONS.map(s=>{
       '<div class="grid">'+DATA.filter(d=>d.section==="zhuanli"&&d.type!=="专利检索网站").map(d=>cardHTML(d,false)).join('')+'</div>'
     : s.id==="pinzhong"
     ? '<div class="block-title">全局统一检索<span class="n">一个窗口查询全部本地数据</span></div>'+
-      '<div class="callout plain">左侧导航与下方入口用于<b>分项浏览与高级筛选</b>；此处是<b>唯一综合检索口</b>，一次检索同时覆盖：药品目录明细（参比 / 医保 / 集采 / 基药 / 征求）＋ 专利批准文号 ＋ 专利明细 ＋ 专利声明 ＋ 临床试验 ＋ 审评报告 ＋ 监管年鉴 ＋ 集采中选结果(含价格) ＋ <b>原辅包登记信息（原料药/辅料/包材 43,967 条）</b> ＋ <b>WHO INN 清单（推荐 ＋ 拟议 ＋ 早期共 12,974 个国际非专利名）</b> ＋ <b>药用类精麻目录（131 种）</b> ＋ <b>药品编码本位码（14 位，162,599 条）</b> ＋ <b>高活原料目录（68 个品种，OEB1—5）</b> ＋ <b>注册申报（受理 13.0万条 ＋ 在审 1.1万条）</b> ＋ 官方文件索引。首次检索会加载全部本地数据包（约 117 MB），之后常驻内存。</div>'+
+      '<div class="callout plain">左侧导航与下方入口用于<b>分项浏览与高级筛选</b>；此处是<b>唯一综合检索口</b>，一次检索同时覆盖：药品目录明细（参比 / 医保 / 集采 / 基药 / 征求）＋ 专利批准文号 ＋ 专利明细 ＋ 专利声明 ＋ 临床试验 ＋ 审评报告 ＋ 监管年鉴 ＋ 集采中选结果(含价格) ＋ <b>原辅包登记信息（原料药/辅料/包材 43,967 条）</b> ＋ <b>WHO INN 清单（推荐 ＋ 拟议 ＋ 早期共 12,974 个国际非专利名）</b> ＋ <b>药用类精麻目录（131 种）</b> ＋ <b>药品编码本位码（14 位，162,599 条）</b> ＋ <b>国际原辅料（欧盟 CEP 9,600 张＋美国 DMF）</b> ＋ <b>高活原料目录（68 个品种，OEB1—5）</b> ＋ <b>注册申报（受理 13.0万条 ＋ 在审 1.1万条）</b> ＋ 官方文件索引。首次检索会加载全部本地数据包（约 117 MB），之后常驻内存。</div>'+
       '<div class="pz-bar"><input id="pzq" class="search-input" placeholder="输入药品通用名 / 专利号 / 受理号 / 申请人 / CTR 登记号 / 批准文号，如 乌帕替尼"><button class="link-btn pz-go" data-pz="1">检索</button></div>'+
       '<div id="pzres"><div class="pz-hint">输入关键词回车即可检索全部本地数据；每类结果下方均可跳转到对应板块做高级筛选。</div></div>'+
       '<div class="block-title">原辅包登记检索<span class="n">查原料药 / 辅料 / 包材供应商 · 43,967 条</span></div>'+
@@ -1338,6 +1338,18 @@ panels.innerHTML = SECTIONS.map(s=>{
         '<button class="link-btn" data-yfb="0">重置</button>'+
       '</div>'+
       '<div id="yfbres"><div class="pz-hint">输入关键词检索原辅包登记信息，首次加载约 11 MB。</div></div>'+
+      '<div class="block-title">国际原辅料检索<span class="n">欧盟 EDQM CEP ' + "9,600" + ' 张（有效 ' + "7,653" + '）· 美国 FDA DMF ' + "41,672" + ' 条（Active 22,721）</span></div>'+
+      '<div class="callout plain"><b>用途：查境外原料药的合规凭证。</b>欧盟 <b>CEP</b>（Certificate of Suitability）证明某物质符合《欧洲药典》专论，由 EDQM 颁发、<b>每日更新</b>，是欧洲制剂厂采购原料药时最常看的凭证；它<b>不是上市许可</b>，同一物质可有多张 CEP（多个持有人）。美国 <b>DMF</b> 是提交给 FDA 的机密档案，<b>内容不公开</b>，公开的只有编号、类型、状态与持有人，<b>Type II 对应原料药</b>。两国口径都与中国 CDE 原辅包登记（A/I 状态）不同，<b>不可直接互认</b>，只作供应来源与合规风险的横向参照。</div>'+
+      '<div class="links" style="margin:2px 0 8px"><button class="link-btn" data-open="https://extranet.edqm.eu/publications/recherches_CEP.shtml">EDQM CEP 证书数据库（官方源页）↗</button><button class="link-btn" data-open="https://www.fda.gov/drugs/drug-master-files-dmfs/list-drug-master-files-dmfs">FDA DMF 清单（官方源页）↗</button></div>'+
+      '<div class="tr-bar">'+
+        '<input id="intlq" class="search-input" placeholder="物质名称 / 证书号 / 持有人，如 atorvastatin / R0-CEP 2019-123 - Rev 00">'+
+        '<select id="intlSrc" class="tr-sel"><option value="">全部来源</option><option value="CEP">欧盟 CEP</option>' + '<option value="DMF">美国 DMF</option>' + '</select>'+
+        '<select id="intlSt" class="tr-sel"><option value="">全部状态</option><option value="Valid">有效（Valid / Active）</option><option value="off">非有效（撤回 / 过期 / 暂停 / Inactive）</option></select>'+
+        '<select id="intlTy" class="tr-sel"><option value="">全部类型</option></select>'+
+        '<button class="link-btn" data-intl="0">检索</button>'+
+        '<button class="link-btn" data-intl="1">重置</button>'+
+      '</div>'+
+      '<div id="intlres"><div class="pz-hint">输入物质名称或证书号检索；首次加载约 ' + "1.5" + ' MB。</div></div>'+
       '<div class="block-title">精麻目录检索<span class="n">药用类 131 种 · 麻醉药品 32 ＋ 精神药品第一类 18 ＋ 第二类 81 · 2025年版 ＋ 2026年第58号增补</span></div>'+
       '<div class="callout plain"><b>用途：先判管制属性，再谈立项。</b>药用类麻醉药品、第一类精神药品的生产与经营实行<b>定点＋计划</b>管理，原料药来源、产量、储运与销售对象都受管制——立项前必须先确认品种（以及原料药）是否落在目录内、落在第几类；第二类相对宽松但仍需专册登记与备案。<b>2025-07-21 起</b>《麻醉药品品种目录》《精神药品品种目录》（2013 年版）已由<b>《药用类麻醉药品目录（2025年版）》＋《药用类精神药品目录（2025年版）》</b>取代，<b>不要再用 2013 年版当底</b>。“国内生产”列标“是”的为我国生产及使用品种（原文以 * 标注）。目录品种含其可能存在的盐、单方制剂与立体异构体（除非另有规定）；<b>非药用类目录</b>（412 品种 ＋ 3 整类）不涉及制剂可用品种，未收录。</div>'+
       '<div class="links" style="margin:2px 0 8px"><button class="link-btn" data-open="https://www.nmpa.gov.cn/directory/web/nmpa/images/1753665822899056391.doc">2025年第55号 附件1 药用类麻醉药品目录 ↗</button><button class="link-btn" data-open="https://www.nmpa.gov.cn/directory/web/nmpa/images/1753665874642031772.doc">附件2 药用类精神药品目录 ↗</button><button class="link-btn" data-open="https://www.nmpa.gov.cn/directory/web/nmpa/images/1783405199684091964.docx">2026年第58号 增列品种 ↗</button></div>'+
@@ -1488,8 +1500,8 @@ panels.innerHTML = SECTIONS.map(s=>{
       '<div class="block-title">平台入口<span class="n">在线核对用</span></div>'+
       '<div class="grid">'+DATA.filter(d=>d.section==="linchuang" && !d.compact).map(d=>cardHTML(d,false)).join('')+'</div>'
     : s.id==="shenping"
-    ?       '<div class="block-title">NMPA 上市药品信息 · 单品种技术审评报告<span class="n">全量 2,120 条 · 本地已存 369 份</span></div>'+
-      '<div class="callout plain">本栏目公布已批准上市品种的技术审评报告与说明书（部分附核查、检验信息），由 CDE 在批准后择期公开，<b>并非所有批准品种都会公开，且公开时点滞后于批准</b>。受理号前缀可判类别：CXHS / CYHS 为化药，CXZS / CYZS 为中药，CXSS 为治疗用生物制品。本地已存的 369 份可直接点开，其余给 CDE 原文页在线查看——全量下载约 7 GB，已按你的要求停掉。</div>'+
+    ?       '<div class="block-title">NMPA 上市药品信息 · 单品种技术审评报告<span class="n">全量 2,120 条 · 本地 4,235 份 PDF（覆盖 2,120/2,120 条）</span></div>'+
+      '<div class="callout plain">本栏目公布已批准上市品种的技术审评报告与说明书（部分附核查、检验信息），由 CDE 在批准后择期公开，<b>并非所有批准品种都会公开，且公开时点滞后于批准</b>。受理号前缀可判类别：CXHS / CYHS 为化药，CXZS / CYZS 为中药，CXSS 为治疗用生物制品。本地已下载 4,235 份 PDF（覆盖 2,120/2,120 条），可直接点开；原文页入口保留用于核对原文。</div>'+
       '<div class="tr-bar">'+
         '<input id="spq" class="search-input" placeholder="受理号 / 药品名 / 企业名">'+
         '<select id="spType" class="tr-sel"><option value="">全部类别</option></select>'+
@@ -1575,6 +1587,7 @@ function setSection(id){
   if(id==="shenping" && typeof spLoad==="function") spLoad();
   if(id==="zhuanli" && typeof ztLoad==="function") ztLoad();
   if(id==="pinzhong" && typeof yfbLoad==="function") yfbLoad();
+  if(id==="pinzhong" && typeof intlLoad==="function") intlLoad();
   if(id==="shenbao" && typeof apLoad==="function") apLoad(function(){if(typeof apReady==="function")apReady();});
   if(id==="gaohuo" && typeof ghLoad==="function") ghLoad(function(){if(!GH.res)ghRun(false);});
 }
@@ -1692,24 +1705,44 @@ document.getElementById("clearSearch").addEventListener("click",()=>{
 });
 
 /* ================= 品种档案（本地数据包） ================= */
-var PZ = {loaded:false, loading:false, q:[], p:false, t:false, r:false, j:false, y:false, i:false, m:false, b:false, h:false, a:false, ap:false, miss:[]};
+var PZ = {loaded:false, loading:false, q:[], p:false, t:false, r:false, j:false, y:false, i:false, m:false, b:false, h:false, a:false, ap:false, x:false, miss:[]};
+/* 按需加载组：本位码 11.7 MB、注册申报 12.0 MB —— 全局检索默认不取，点类别名再下载 */
+var PZ_DZ={bw:{f:["_local_data/benweima_data.js"],k:["b"],label:"药品本位码"},
+           ap:{f:["_local_data/apply_data.js","_local_data/apply_pending_data.js"],k:["a","ap"],label:"注册申报"}};
+function pzNeed(g,cb){
+  if(g==="bw"&&(window.BENWEIMA_DATA||PZ.b))return cb&&cb();
+  if(g==="ap"&&(window.APPLY_DATA||PZ.a)&&(window.APPLY_PENDING_DATA||PZ.ap))return cb&&cb();
+  var grp=PZ_DZ[g];
+  if(!grp)return cb&&cb();
+  var left=grp.f.length;
+  var done=function(){if(--left===0&&cb)cb();};
+  grp.f.forEach(function(src,i){
+    var k=grp.k[i];
+    if(PZ[k]){done();return;}
+    var sc=document.createElement("script");
+    sc.src=src;
+    sc.onload=function(){PZ[k]=true;done();};
+    sc.onerror=function(){PZ[k]=true;PZ.miss.push(src.split("/").pop());done();};
+    document.head.appendChild(sc);
+  });
+}
 function pzLoad(cb){
   if(PZ.loaded)return cb&&cb();
   if(cb)PZ.q.push(cb);
   if(PZ.loading)return;
   PZ.loading=true;
   var box=document.getElementById("pzres");
-  if(box)box.innerHTML='<div class="pz-hint">正在加载本地数据包（专利 ＋ 临床 ＋ 审评报告 ＋ 集采 ＋ 原辅包 ＋ INN ＋ 精麻目录 ＋ 药品本位码 ＋ 注册申报，约 117 MB，首次约需数秒）…</div>';
+  if(box)box.innerHTML='<div class="pz-hint">正在加载本地数据包（专利 ＋ 临床 ＋ 审评报告 ＋ 集采 ＋ 原辅包 ＋ INN ＋ 精麻目录 ＋ 高活 ＋ 国际原辅料，约 37 MB，首次约需数秒；药品本位码与注册申报改为点类别名按需加载）…</div>';
   var fin=function(){
-    if(!PZ.p||!PZ.t||!PZ.r||!PZ.j||!PZ.y||!PZ.i||!PZ.m||!PZ.b||!PZ.h||!PZ.a||!PZ.ap)return;
+    if(!PZ.p||!PZ.t||!PZ.r||!PZ.j||!PZ.y||!PZ.i||!PZ.m||!PZ.h||!PZ.x)return;
     PZ.loaded=true;PZ.loading=false;
     var f=PZ.q;PZ.q=[];
     f.forEach(function(g){try{g();}catch(e){}});
   };
   var packs=[{f:"_local_data/patent_data.js",k:"p"},{f:"_local_data/trial_data.js",k:"t"},{f:"_local_data/report_data.js",k:"r"},{f:"_local_data/jicai_win_data.js",k:"j"},{f:"_local_data/yfb_data.js",k:"y"},
             {f:"_local_data/inn_data.js",k:"i"},
-            {f:"_local_data/jingma_data.js",k:"m"},{f:"_local_data/benweima_data.js",k:"b"},
-            {f:"_local_data/hpapi_data.js",k:"h"},{f:"_local_data/apply_data.js",k:"a"},{f:"_local_data/apply_pending_data.js",k:"ap"}];
+            {f:"_local_data/jingma_data.js",k:"m"},
+            {f:"_local_data/hpapi_data.js",k:"h"},{f:"_local_data/intl_data.js",k:"x"}];
   packs.forEach(function(pk){
     var sc=document.createElement("script");
     sc.src=pk.f;
@@ -1752,8 +1785,8 @@ function pzSearch(){
   var box=document.getElementById("pzres");
   if(!box)return;
   GS_Q=q;
-  if(!q){box.innerHTML='<div class="pz-hint">请输入药品通用名 / 专利号 / 受理号 / 申请人 / CTR 登记号 / 批准文号，一次检索全部本地数据。</div>';return;}
-  box.innerHTML='<div class="pz-hint">正在加载并检索全部本地数据（专利 ＋ 临床 ＋ 审评报告 ＋ 注册申报，首次约需数秒）…</div>';
+  if(!q){box.innerHTML='<div class="pz-hint">请输入药品通用名 / 专利号 / 受理号 / 申请人 / CTR 登记号 / 批准文号，一次检索全部本地数据；药品本位码与注册申报按需加载，点类别名即可取。</div>';return;}
+  box.innerHTML='<div class="pz-hint">正在加载并检索本地数据（专利 ＋ 临床 ＋ 审评报告 ＋ 集采 ＋ 原辅包 ＋ 国际原辅料，首次约需数秒；药品本位码与注册申报点类别名按需加载）…</div>';
   pzLoad(function(){
     var D=window.PATENT_DATA||{drugs:[],patents:[],statements:[],meta:{}};
     var T=window.TRIAL_DATA||{rows:[],meta:{}};
@@ -1774,15 +1807,19 @@ function pzSearch(){
     var bwms=(window.BENWEIMA_DATA&&window.BENWEIMA_DATA.rows||[]).filter(function(x){return hit(x[1],x[2],x[3],x[4],x[5],x[6],x[0]);});
     var aps=(window.APPLY_DATA&&window.APPLY_DATA.rows||[]).filter(function(x){return hit(x[0],x[1],x[2],x[3],x[4],x[5],x[7]);});
     var apps=(window.APPLY_PENDING_DATA&&window.APPLY_PENDING_DATA.rows||[]).filter(function(x){return hit(x[0],x[1],x[2],x[3],x[4],x[5],x[7]);});
+    var intls=(window.INTL_DATA&&window.INTL_DATA.rows||[]).filter(function(x){return hit(x[0],x[1],x[2],x[3],x[4],x[5]);});
     var links=DATA.filter(function(d){return hit(d.title,d.desc,d.tags,d.source,d.type,d.date);});
-    var total=drugs.length+regs.length+pats.length+stms.length+trs.length+reps.length+anns.length+wins.length+yfbs.length+inns.length+jms.length+bwms.length+ghs.length+aps.length+apps.length+links.length;
+    var dzB=!window.BENWEIMA_DATA, dzA=!(window.APPLY_DATA&&window.APPLY_PENDING_DATA);
+    var total=drugs.length+regs.length+pats.length+stms.length+trs.length+reps.length+anns.length+wins.length+yfbs.length+inns.length+jms.length+bwms.length+ghs.length+aps.length+apps.length+intls.length+links.length;
+    var dzL=[];if(dzB)dzL.push("药品本位码");if(dzA)dzL.push("注册申报");var dzN=dzL.length;
     var gsf=[["all","全部",total],["drugs","目录明细",drugs.length],["regs","批准文号",regs.length],["pats","专利",pats.length],
       ["stms","声明",stms.length],["trs","临床",trs.length],["reps","审评报告",reps.length],
-      ["anns","监管年鉴",anns.length],["wins","集采中选",wins.length],["yfbs","原辅包",yfbs.length],["inns","INN",inns.length],["jms","精麻",jms.length],["bwms","本位码",bwms.length],["ghs","高活",ghs.length],["aps","受理申报",aps.length],["apps","在审品种",apps.length],["links","文件索引",links.length]];
-    var h='<div class="gs-sum"><span>关键词「<b>'+pzEsc(q)+'</b>」共命中 <b>'+total+'</b> 条 · 点击类别筛选</span>'+
-      gsf.map(function(c){return '<button type="button" class="gsf'+(GS_FILTER===c[0]?" on":"")+(!c[2]&&c[0]!=="all"?" zero":"")+'" data-gsf="'+c[0]+'">'+c[1]+' '+c[2]+'</button>';}).join("")+'</div>';
+      ["anns","监管年鉴",anns.length],["wins","集采中选",wins.length],["yfbs","原辅包",yfbs.length],["inns","INN",inns.length],["jms","精麻",jms.length],["bwms","本位码",bwms.length],["ghs","高活",ghs.length],["aps","受理申报",aps.length],["apps","在审品种",apps.length],["intls","国际原辅料",intls.length],["links","文件索引",links.length]];
+    var h='<div class="gs-sum"><span>关键词「<b>'+pzEsc(q)+'</b>」共命中 <b>'+total+'</b> 条'+(dzN?'（'+dzL.join(" / ")+' 未加载，点类别名按需取）':'')+' · 点击类别筛选</span>'+
+      gsf.map(function(c){var dz=(c[0]==="bwms"&&dzB?"bw":((c[0]==="aps"||c[0]==="apps")&&dzA?"ap":""));
+        return '<button type="button" class="gsf'+(GS_FILTER===c[0]?" on":"")+(!c[2]&&c[0]!=="all"?" zero":"")+'" data-gsf="'+c[0]+'"'+(dz?' data-dz="'+dz+'"':'')+'>'+c[1]+' '+(dz?"点此加载":c[2])+'</button>';}).join("")+'</div>';
     if(PZ.miss&&PZ.miss.length)h+='<div class="callout warn">数据包缺失：'+pzEsc(PZ.miss.join("、"))+'，对应类别结果为空。</div>';
-    if(!total){box.innerHTML=h+'<div class="pz-hint">未命中。可尝试通用名、企业名或登记号片段。</div>';return;}
+    if(!total){box.innerHTML=h+'<div class="pz-hint">'+(dzN?'已加载的类别未命中；'+dzL.join(" / ")+' 尚未加载，点上方类别名加载后即可一并检索。':'未命中。可尝试通用名、企业名或登记号片段。')+'</div>';return;}
     if(drugs.length){
       h+=gsTbl("药品目录明细","参比 / 医保 / 集采接续 / 征求意见 / 基药",["药品名","规格","企业 / 申报企业","来源类别"],
         drugs.slice(0,40).map(function(d){return '<tr><td class="name">'+pzEsc(d.n)+'</td><td class="meta">'+pzEsc(d.s||"—")+'</td><td>'+pzEsc(d.h||d.a||"—")+'</td><td class="meta">'+pzEsc(d.c||"—")+' '+pzEsc(d.b||d.y||"")+'</td></tr>';}),
@@ -1902,6 +1939,17 @@ function pzSearch(){
             '<td class="meta pz-nw">'+pzEsc(x[7]||"—")+'</td></tr>';
         }),apps.length>40?40:0,"shenbao","","apps");
     }
+    if(intls.length){
+      h+=gsTbl("国际原辅料（CEP / DMF）","欧盟 EDQM CEP ＋ 美国 FDA DMF · 证书不等于上市许可",["来源","证书号","物质名称","持有人","类型","状态","签发","失效"],
+        intls.slice(0,40).map(function(x){
+          var sc=/^(Valid|Active)$/.test(x[5]||"")?"ok":"off";
+          return '<tr><td class="meta"><span class="pz-tag '+(x[0]==="CEP"?"cmp":"")+'">'+pzEsc(x[0])+'</span></td>'+
+            '<td class="meta pz-nw">'+pzEsc(x[1])+'</td><td class="name">'+pzEsc((x[2]||"").slice(0,70))+'</td>'+
+            '<td>'+pzEsc(x[3]||"")+'</td><td class="meta">'+pzEsc(x[4]||"—")+'</td>'+
+            '<td><span class="pz-tag '+sc+'">'+pzEsc(x[5]||"—")+'</span></td>'+
+            '<td class="meta pz-nw">'+pzEsc(x[6]||"—")+'</td><td class="meta pz-nw">'+pzEsc(x[7]||"—")+'</td></tr>';
+        }),intls.length>40?40:0,"pinzhong","","intls");
+    }
     if(anns.length){
       h+=gsTbl("监管年度 / 汇总报告","NMPA / EMA / FDA / PMDA",["机构 / 年份","标题","日期 / 类型","来源"],
         anns.slice(0,30).map(function(r){
@@ -1929,6 +1977,13 @@ document.addEventListener("click",function(e){
   if(e.target.closest("[data-yfb]")){e.preventDefault();var b=e.target.closest("[data-yfb]");yfbRun(b.getAttribute("data-yfb")==="0");}
   if(e.target.closest("[data-pz]")){e.preventDefault();pzSearch();}
   var cf=e.target.closest("[data-gsf]");
+  if(cf&&cf.getAttribute("data-dz")){
+    e.preventDefault();
+    var dz=cf.getAttribute("data-dz"),lab=(PZ_DZ[dz]||{}).label||"该类";
+    cf.textContent=lab+" 加载中…";
+    pzNeed(dz,function(){GS_FILTER=(dz==="bw"?"bwms":"aps");pzSearch();});
+    return;
+  }
   if(cf){
     var k=cf.getAttribute("data-gsf");
     GS_FILTER=(k==="all"||GS_FILTER===k)?"all":k;
@@ -3251,6 +3306,96 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){
   if(e.target&&e.target.id==="apq"&&e.key==="Enter"){e.preventDefault();apRun(false);}
+});
+
+/* ================= 国际原辅料检索（CEP / DMF） ================= */
+var INTL={loaded:false,loading:false,page:1,size:50,res:null,q:[]};
+function intlLoad(cb){
+  if(cb)INTL.q.push(cb);
+  if(INTL.loaded){intlFire();return;}
+  if(INTL.loading)return;
+  INTL.loading=true;
+  var box=document.getElementById("intlres");
+  if(box)box.innerHTML='<div class="pz-hint">正在加载国际原辅料清单（约 ' + "1.5" + ' MB）…</div>';
+  var sc=document.createElement("script");
+  sc.src="_local_data/intl_data.js";
+  sc.onload=function(){INTL.loaded=true;INTL.loading=false;intlFire();};
+  sc.onerror=function(){INTL.loading=false;var b=document.getElementById("intlres");
+    if(b)b.innerHTML='<div class="callout warn">未找到 <code>_local_data/intl_data.js</code>。</div>';intlFire();};
+  document.head.appendChild(sc);
+}
+function intlFire(){var q=INTL.q;INTL.q=[];if(!q.length){intlReady();return;}q.forEach(function(g){try{g();}catch(e){}});}
+function intlFill(){
+  var meta=(window.INTL_DATA||{}).meta||{};
+  var el=document.getElementById("intlTy");
+  if(el&&el.options.length<=1){
+    Object.keys(meta.types||{}).forEach(function(k){
+      el.insertAdjacentHTML("beforeend",'<option value="'+pzEsc(k)+'">'+pzEsc(k)+'</option>');
+    });
+  }
+}
+function intlReady(){
+  var box=document.getElementById("intlres");if(!box)return;
+  if(!window.INTL_DATA){box.innerHTML='<div class="callout warn">国际原辅料数据包未加载。</div>';return;}
+  intlFill();
+  var m=window.INTL_DATA.meta||{};
+  box.innerHTML='<div class="pz-hint">输入物质名称 / 证书号 / 持有人检索，或直接点「检索」浏览全部。共 '+
+    (m.n||0).toLocaleString("zh-CN")+' 条（CEP '+(m.cep_n||0).toLocaleString("zh-CN")+' / DMF '+
+    (m.dmf_n||0).toLocaleString("zh-CN")+'）。</div>';
+}
+function intlRun(reset){
+  var box=document.getElementById("intlres");if(!box)return;
+  if(reset){
+    ["intlq","intlSrc","intlSt","intlTy"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});
+    INTL.res=null;INTL.page=1;intlReady();return;
+  }
+  if(!INTL.loaded){intlLoad(function(){intlRun(false);});return;}
+  var q=((document.getElementById("intlq")||{}).value||"").trim().toLowerCase();
+  var src=(document.getElementById("intlSrc")||{}).value||"";
+  var st=(document.getElementById("intlSt")||{}).value||"";
+  var ty=(document.getElementById("intlTy")||{}).value||"";
+  INTL.res=((window.INTL_DATA||{}).rows||[]).filter(function(x){
+    if(src&&x[0]!==src)return false;
+    if(st==="Valid"&&!/^(Valid|Active)$/.test(x[5]||""))return false;
+    if(st==="off"&&/^(Valid|Active)$/.test(x[5]||""))return false;
+    if(ty&&x[4]!==ty)return false;
+    if(q){var hay=[x[0],x[1],x[2],x[3],x[4],x[5]].join(" ").toLowerCase();if(hay.indexOf(q)<0)return false;}
+    return true;
+  });
+  INTL.page=1;intlRender();
+}
+function intlRender(){
+  var box=document.getElementById("intlres");if(!box||!INTL.res)return;
+  var rows=INTL.res,pages=Math.ceil(rows.length/INTL.size)||1;
+  INTL.page=Math.min(Math.max(1,INTL.page),pages);
+  var seg=rows.slice((INTL.page-1)*INTL.size,INTL.page*INTL.size);
+  var h='<div class="gs-sum"><span>命中 <b>'+rows.length.toLocaleString("zh-CN")+'</b> 条 · 第 '+INTL.page+' / '+pages+' 页</span></div>';
+  if(!seg.length){box.innerHTML=h+'<div class="pz-hint">未命中，可换物质英文名片段或证书号前缀。</div>';return;}
+  h+='<div class="drugs-wrap"><table class="drugtable"><thead><tr><th>来源</th><th>证书号</th><th>物质名称</th><th>持有人</th><th>类型</th><th>状态</th><th>签发</th><th>失效</th></tr></thead><tbody>';
+  seg.forEach(function(x){
+    var sc=/^(Valid|Active)$/.test(x[5]||"")?"ok":"off";
+    h+='<tr><td class="meta"><span class="pz-tag '+(x[0]==="CEP"?"cmp":"")+'">'+pzEsc(x[0])+'</span></td>'+
+      '<td class="meta pz-nw">'+pzEsc(x[1])+'</td><td class="name">'+pzEsc(x[2]||"")+'</td>'+
+      '<td>'+pzEsc(x[3]||"")+'</td><td class="meta">'+pzEsc(x[4]||"—")+'</td>'+
+      '<td><span class="pz-tag '+sc+'">'+pzEsc(x[5]||"—")+'</span></td>'+
+      '<td class="meta pz-nw">'+pzEsc(x[6]||"—")+'</td><td class="meta pz-nw">'+pzEsc(x[7]||"—")+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="tr-bar" style="margin-top:10px">'+
+     '<button class="link-btn" data-intlpg="prev"'+(INTL.page<=1?' disabled':'')+'>上一页</button>'+
+     '<button class="link-btn" data-intlpg="next"'+(INTL.page>=pages?' disabled':'')+'>下一页</button></div>';
+  h+='<div class="pz-tip">数据快照 '+pzEsc(((window.INTL_DATA||{}).meta||{}).asof||"—")+
+     '。CEP 由 EDQM 每日更新，证书有效不等于制剂获批；DMF 内容不公开，仅列编号、类型与状态，「签发」列为递交日期（Submit Date），无失效日期。</div>';
+  box.innerHTML=h;
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-intl]");
+  if(a){e.preventDefault();intlRun(a.getAttribute("data-intl")==="1");return;}
+  var pg=e.target.closest("[data-intlpg]");
+  if(pg&&!pg.disabled){e.preventDefault();INTL.page+=(pg.getAttribute("data-intlpg")==="next"?1:-1);intlRender();}
+});
+document.addEventListener("keydown",function(e){
+  if(e.target&&e.target.id==="intlq"&&e.key==="Enter"){e.preventDefault();intlRun(false);}
 });
 </script>
 
