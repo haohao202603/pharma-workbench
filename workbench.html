@@ -1575,7 +1575,7 @@ function setSection(id){
   if(id==="shenping" && typeof spLoad==="function") spLoad();
   if(id==="zhuanli" && typeof ztLoad==="function") ztLoad();
   if(id==="pinzhong" && typeof yfbLoad==="function") yfbLoad();
-  if(id==="shenbao" && typeof apLoad==="function") apLoad();
+  if(id==="shenbao" && typeof apLoad==="function") apLoad(function(){if(typeof apReady==="function")apReady();});
   if(id==="gaohuo" && typeof ghLoad==="function") ghLoad(function(){if(!GH.res)ghRun(false);});
 }
 document.addEventListener("click",e=>{
@@ -3151,8 +3151,16 @@ function apLoad(cb){
     sc.onerror=function(){AP[it[2]]=true;AP.miss.push(it[0]);apFin();};
     document.head.appendChild(sc);
   });
+  clearTimeout(AP.tm);
+  AP.tm=setTimeout(function(){
+    if(!AP.loading)return;
+    AP.loading=false;
+    var b=document.getElementById("apres");
+    if(b)b.innerHTML='<div class="callout warn">注册申报数据加载超时（数据包较大，首次加载受网速影响）。'+
+      '<button class="link-btn" data-apretry="1">重试</button></div>';
+  },60000);
 }
-function apFin(){if(!AP.f||!AP.p)return;AP.loading=false;apFire();}
+function apFin(){if(!AP.f||!AP.p)return;AP.loading=false;if(!AP.q.length){apReady();return;}apFire();}
 function apFire(){var q=AP.q;AP.q=[];q.forEach(function(g){try{g();}catch(e){}});}
 function apFill(){
   var D=window.APPLY_DATA||{meta:{}};
@@ -3178,6 +3186,11 @@ function apTabStyle(){
 }
 function apReady(){
   var box=document.getElementById("apres");if(!box)return;
+  if(AP.miss&&AP.miss.length){
+    box.innerHTML='<div class="callout warn">数据包缺失：'+pzEsc(AP.miss.join("、"))+
+      '。请确认 <code>_local_data/</code> 下存在对应文件。<button class="link-btn" data-apretry="1">重试</button></div>';
+    return;
+  }
   apFill();apTabStyle();
   if(AP.res===null)apRun();else apRender();
 }
@@ -3227,6 +3240,8 @@ function apRender(){
   box.innerHTML=h;
 }
 document.addEventListener("click",function(e){
+  var rt=e.target.closest("[data-apretry]");
+  if(rt){e.preventDefault();AP.loading=false;apLoad(function(){apReady();});return;}
   var t=e.target.closest("[data-aptab]");
   if(t){e.preventDefault();AP.tab=t.getAttribute("data-aptab");apTabStyle();apRun();return;}
   var a=e.target.closest("[data-ap]");
