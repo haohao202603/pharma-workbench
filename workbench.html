@@ -208,7 +208,8 @@ const SECTIONS = [
   {id:"linchuang", name:"临床", desc:"药物临床试验登记与信息公示平台：本板块内嵌本地全量试验库（37,394 项，2026-11-26 快照；平台公示 37,432 条，本地已按登记号去重），可按关键词、首次公示年份、试验状态、BE/非 BE 筛选并翻页；下方保留试验公示查询、高级查询、化学药 BE 备案、信息统计与企业端登记入口，用于在线核对原文。"},
   {id:"zhuanli", name:"专利", desc:"中国上市药品专利信息登记平台：专利信息公示、专利声明与声明异议，对应药品专利纠纷早期解决机制（专利链接），是仿制/改良立项的专利风险前置判据。内嵌本地专利检索口：可按制剂名 / 批准文号 / 专利号 / 受理号与厂家检索，并按专利类型、专利状态、药品类别、声明类型、届满年份筛选；下方保留平台在线入口用于核对原文。"},
   {id:"shenping", name:"审评报告", desc:"监管审评报告汇总：NMPA 年度药品审评报告（2012—2025 本地 14 份）＋ 上市药品信息单品种技术审评报告（全量 2,120 条、本地 4,235 份 PDF 已存，可按受理号/药品/企业检索）；EMA 年度报告与 EPAR、FDA 年度新药批准汇总、PMDA 業務実績報告書与数値データ集（本地 PDF 可直接点开），各机构另配在线检索入口。"},
-  {id:"gaohuo", name:"高活原料", desc:"基于《中国制药工业EHS指南》2025版表4-2与2020版举例页的 68 个明确品种（OEB1—5），逐条交叉 CDE 原料药登记与 NMPA 制剂文号，标注高活/中活/低活；另列 14 类「疑是高活」类别清单与 T/CPEA 001-2025 分级、降级管控规则。指南举例非法定目录，具体 OEB 需企业自评。"}
+  {id:"gaohuo", name:"高活原料", desc:"基于《中国制药工业EHS指南》2025版表4-2与2020版举例页的 68 个明确品种（OEB1—5），逐条交叉 CDE 原料药登记与 NMPA 制剂文号，标注高活/中活/低活；另列 14 类「疑是高活」类别清单与 T/CPEA 001-2025 分级、降级管控规则。指南举例非法定目录，具体 OEB 需企业自评。"},
+  {id:"zhengming", name:"正名对照", desc:"药品正名体系对照库 13,823 条：INN 拉丁名 ↔ 英文名 ↔ 中文正名三列对齐。中文正名以 NMPA 核定（批准文号/本位码印名）＞药典品名＞CDE 申报名为序，共 1,061 条已定级；英文以 INN RL＞USAN＞研发代号为序；PL 拟议名仅检索可用、不作正名依据；另交叉 FDA Orange Book 活性成分 1,471 条；USAN 官方采用名待补。"}
 ];
 
 /* 临床指南：美国 / 欧洲 / 中国 / 日本 权威入口 */
@@ -1270,7 +1271,7 @@ const crumb = document.getElementById("crumb");
 const search = document.getElementById("search");
 
 function countOf(id){return DATA.filter(d=>d.section===id).length;}
-nav.innerHTML = SECTIONS.map((s,i)=>'<button class="nav-item'+(i===0?' active':'')+'" data-sec="'+s.id+'"><span class="nav-dot"></span><span>'+esc(s.name)+'</span><span class="nav-count">'+(s.id==="canbi"?"110正式/92征求":s.id==="pinzhong"?"本地库":s.id==="linchuang"?"3.7万项":s.id==="shenping"?"4 机构":s.id==="gaohuo"?"68 种":s.id==="shenbao"?"13.0万条":countOf(s.id))+'</span></button>').join('');
+nav.innerHTML = SECTIONS.map((s,i)=>'<button class="nav-item'+(i===0?' active':'')+'" data-sec="'+s.id+'"><span class="nav-dot"></span><span>'+esc(s.name)+'</span><span class="nav-count">'+(s.id==="canbi"?"110正式/92征求":s.id==="pinzhong"?"本地库":s.id==="linchuang"?"3.7万项":s.id==="shenping"?"4 机构":s.id==="gaohuo"?"68 种":s.id==="zhengming"?"1.38万条":s.id==="shenbao"?"13.0万条":countOf(s.id))+'</span></button>').join('');
 
 panels.innerHTML = SECTIONS.map(s=>{
   const intro = s.id==="canbi"
@@ -1449,6 +1450,19 @@ panels.innerHTML = SECTIONS.map(s=>{
       '<div id="ghcat"></div>'+
       '<div class="block-title">OEB 分级与控制要求<span class="n">T/CPEA 001-2025 ＋ EHS 2025 版</span></div>'+
       '<div id="ghrules"></div>'
+    : s.id==="zhengming"
+    ? '<div class="block-title">正名对照<span class="n">INN 全库 13,823 条 · 中文正名 1,061 条 · OB 交叉 1,471 条</span></div>'+
+      '<div class="callout plain"><b>用途：给品种定「唯一正确写法」，检索名不等于正名。</b>三列对齐：INN 拉丁名 ↔ 英文名 ↔ 中文译名。中文正名优先级：①NMPA 核定（批准文号/本位码里印的名字）＞②药典品名（2025 版药典二部/三部法定名）＞③CDE 申报名；英文正名优先级：①INN RL（已定名）＞②USAN（官方采用名，<b>待补</b>）＞③研发代号。<b>PL 只是拟议，可能变更或撤回——检索可以用，正名不能当依据。</b>EN↔CN 桥接走药典英文名 ↔ 中文品名：非药典收载品种（如部分新靶向药）英文名无法直接映射中文，中文列留空。OB 列表示该英文名与 FDA Orange Book 活性成分交叉命中。USAN 官方采用名（AMA 数据库）因网络封锁暂缓，列待补。</div>'+
+      '<div class="tr-bar">'+
+        '<input id="mnq" class="search-input" placeholder="拉丁名 / 英文名 / 中文名 / 类别，如 atorvastatin / trastuzumab / 阿托伐他汀">'+
+        '<select id="mnl" class="tr-sel"><option value="">全部清单</option><option value="RL">RL 已定名（4,325）</option><option value="PL">PL 拟议（4,719）</option><option value="OLD">OLD 已撤销（3,930）</option><option value="CHP">药典补充（849）</option></select>'+
+        '<select id="mnc" class="tr-sel"><option value="">全部中文</option><option value="1">有中文正名</option><option value="0">无中文正名</option></select>'+
+        '<button class="link-btn" data-mn="1">检索</button>'+
+        '<button class="link-btn" data-mn="0">重置</button>'+
+      '</div>'+
+      '<div id="mnres"><div class="pz-hint">输入关键词回车即可检索；不输入时显示全部。首次加载约 5.4 MB，需数秒。</div></div>'+
+      '<div class="block-title">正名规则<span class="n">中文以 NMPA 核定为准 · 英文以 INN RL 为准</span></div>'+
+      '<div id="mnrules"></div>'
     : s.id==="jicai"
     ? '<div class="block-title">集采品种检索<span class="n">6,027 条接续报量 ＋ 3,308 条历批中选结果 ＋ 26 份政策/批次/处罚文件</span></div>'+
       '<div class="callout plain"><b>两个数据集已合并检索，用页签区分</b>：①「接续需求明细」6,027 条为第1—8批协议期满接续采购的“各品种医药机构填报需求量”，<b>是机构报量，不等同于最终约定采购量</b>；②「中选结果(含价格/供应清单)」3,308 条覆盖 <b>4+7试点（11城市）、4+7扩围、第1—5批、第7—10批（含逐条中选价）</b>，以及<b>第11批（选省制，附中选企业/选省结果，无逐条价格）</b>与<b>第12批供应清单（无逐条价格）</b>，价格列显示“无价”。<b>降幅</b>：官方中选结果表普遍不提供逐条降幅，本表暂不入库，批次平均降幅见「政策/批次/处罚」页签。页签下方批次下拉会随页签切换；本地解析仅供快速定位，以国家医保局/联采办公告为准。</div>'+
@@ -1590,6 +1604,7 @@ function setSection(id){
   if(id==="pinzhong" && typeof intlLoad==="function") intlLoad();
   if(id==="shenbao" && typeof apLoad==="function") apLoad(function(){if(typeof apReady==="function")apReady();});
   if(id==="gaohuo" && typeof ghLoad==="function") ghLoad(function(){if(!GH.res)ghRun(false);});
+  if(id==="zhengming" && typeof mnLoad==="function") mnLoad(function(){if(!MNG.res)mnRun(false);});
 }
 document.addEventListener("click",e=>{
   const navBtn = e.target.closest(".nav-item");
@@ -2068,6 +2083,109 @@ document.addEventListener("click",function(e){
 document.addEventListener("keydown",function(e){
   if(e.target&&e.target.id==="yfbq"&&e.key==="Enter"){e.preventDefault();yfbRun(false);}
 });
+/* ================= 正名对照（独立板块） ================= */
+var MNG={loaded:false,loading:false,q:[],res:null,page:1,size:20};
+function mnLoad(cb){
+  if(MNG.loaded){if(cb)cb();return;}
+  if(cb)MNG.q.push(cb);
+  if(MNG.loading)return;
+  MNG.loading=true;
+  var box=document.getElementById("mnres");
+  if(box)box.innerHTML='<div class="pz-hint">正在加载正名对照库（13,823 条，约 5.4 MB，首次需数秒）…</div>';
+  var sc=document.createElement("script");
+  sc.src="_local_data/ming_data.js";
+  sc.onload=function(){MNG.loaded=true;MNG.loading=false;mnRules();var f=MNG.q;MNG.q=[];f.forEach(function(g){try{g();}catch(e){}});};
+  sc.onerror=function(){MNG.loading=false;var b=document.getElementById("mnres");if(b)b.innerHTML='<div class="callout warn">未找到 <code>_local_data/ming_data.js</code>。</div>';};
+  document.head.appendChild(sc);
+}
+function mnListTag(v){
+  if(v==="RL")return '<span class="pz-tag ok">RL 已定名</span>';
+  if(v==="PL")return '<span class="pz-tag off">PL 拟议</span>';
+  if(v==="OLD")return '<span class="pz-tag warn">OLD 撤销</span>';
+  if(v==="CHP")return '<span class="pz-tag">药典补充</span>';
+  return esc0(v);
+}
+function mnLevelTag(v){
+  if(!v)return '<span class="pz-tag off">未定级</span>';
+  var cls=v==="NMPA核定"?"ok":(v==="CDE申报"?"warn":"");
+  return '<span class="pz-tag '+cls+'">'+esc0(v)+'</span>';
+}
+function mnRules(){
+  var rb=document.getElementById("mnrules");if(!rb)return;
+  var h='<div class="drugs-wrap"><table class="drugtable"><thead><tr><th>级别</th><th>依据</th><th>说明</th></tr></thead><tbody>';
+  h+='<tr><td class="name">'+mnLevelTag("NMPA核定")+'</td><td class="meta">批准文号 / 本位码印名</td><td>法定最高优先级——标签、说明书上印的名字，仿制申报必须与之一致（1,008 条）</td></tr>';
+  h+='<tr><td class="name">'+mnLevelTag("药典品名")+'</td><td class="meta">《中国药典》2025 版二部/三部</td><td>药典委法定名（49 条）；与 NMPA 核定名冲突时以文号印名为准</td></tr>';
+  h+='<tr><td class="name">'+mnLevelTag("CDE申报")+'</td><td class="meta">CDE 受理/申报名称</td><td>申报名可能有误或变更，仅作兜底（4 条）</td></tr>';
+  h+='</tbody></table></div>';
+  h+='<div class="drugs-wrap" style="margin-top:10px"><table class="drugtable"><thead><tr><th>级别</th><th>依据</th><th>说明</th></tr></thead><tbody>';
+  h+='<tr><td class="name">'+mnListTag("RL")+'</td><td class="meta">WHO INN 推荐清单 RL60—RL96</td><td>已定名（4,325 条），国际通用名正名</td></tr>';
+  h+='<tr><td class="name"><span class="pz-tag off">USAN 待补</span></td><td class="meta">AMA USAN 数据库（usan.ama-assn.org）</td><td>官方采用名，含 stem list；因网络封锁暂缓全库抓取，待换出口后补入</td></tr>';
+  h+='<tr><td class="name">'+mnListTag("OLD")+'</td><td class="meta">WHO INN 已撤销名单</td><td>3,930 条曾用名，不可作正名，仅防混淆检索</td></tr>';
+  h+='</tbody></table></div>';
+  h+='<div class="callout plain" style="margin-top:10px">'
+    +'<div style="margin:4px 0">1. <b>PL 仅检索、不作正名依据</b>：拟议名可能变更或撤回，立项文书中引用须以 RL/USAN 或 NMPA 核定名为准。</div>'
+    +'<div style="margin:4px 0">2. <b>「药典补充」（CHP）行</b>：药典收载但不在本地 INN 库（RL60 前老药，如 metformin、aspirin）的补充骨架，英文名取自药典英文名；部分老药（如 imatinib）RL60—135 与药典均未收载，待全量 INN/USAN 补齐后覆盖。</div>'
+    +'<div style="margin:4px 0">3. <b>EN↔CN 桥接原理</b>：中文名经「本位码成分名→剥盐基剂型→药典英文名↔中文品名」四级解析回填；非药典收载品种的英文名无法映射中文，中文列留空属正常。</div>'
+    +'<div style="margin:4px 0">4. <b>检索名 ≠ 正名</b>：全部清单（含 PL/OLD）均可检索，但只有标注级别的行才能写进正式文档。</div>'
+    +'</div>';
+  rb.innerHTML=h;
+}
+function mnRun(reset){
+  var box=document.getElementById("mnres");if(!box)return;
+  if(reset){var q0=document.getElementById("mnq"),l0=document.getElementById("mnl"),c0=document.getElementById("mnc");
+    if(q0)q0.value="";if(l0)l0.value="";if(c0)c0.value="";MNG.res=null;
+    box.innerHTML='<div class="pz-hint">输入关键词回车即可检索；不输入时显示全部。首次加载约 5.4 MB，需数秒。</div>';return;}
+  mnLoad(function(){
+    var D=window.MING_DATA;if(!D||!D.rows){box.innerHTML='<div class="callout warn">正名数据包未加载。</div>';return;}
+    var q=((document.getElementById("mnq")||{}).value||"").trim().toLowerCase();
+    var l=((document.getElementById("mnl")||{}).value||"");
+    var c=((document.getElementById("mnc")||{}).value||"");
+    var out=[];
+    for(var i=0;i<D.rows.length;i++){
+      var x=D.rows[i];
+      if(l&&x[2]!==l)continue;
+      if(c==="1"&&!x[4])continue;
+      if(c==="0"&&x[4])continue;
+      if(q&&(x[0]+" "+x[1]+" "+x[3]+" "+x[7]).toLowerCase().indexOf(q)<0)continue;
+      out.push(x);
+    }
+    MNG.res=out;MNG.page=1;mnRender();
+  });
+}
+function mnRender(){
+  var box=document.getElementById("mnres");if(!box||!MNG.res)return;
+  var rows=MNG.res,pages=Math.ceil(rows.length/MNG.size)||1;
+  MNG.page=Math.min(Math.max(1,MNG.page),pages);
+  var seg=rows.slice((MNG.page-1)*MNG.size,MNG.page*MNG.size);
+  var h='<div class="gs-sum"><span>命中 <b>'+rows.length+'</b> 条 · 第 '+MNG.page+' / '+pages+' 页</span></div>';
+  if(!seg.length){box.innerHTML=h+'<div class="pz-hint">未命中。可只输入药名片段，或改选清单/中文筛选。</div>';return;}
+  h+='<div class="drugs-wrap"><table class="drugtable"><thead><tr><th>拉丁名</th><th>英文名</th><th>清单</th><th>中文正名</th><th>级别</th><th>USAN</th><th>OB</th><th>类别 / 描述</th></tr></thead><tbody>';
+  seg.forEach(function(x){
+    var d=x[8]||"";if(d.length>180)d=d.slice(0,180)+"…";
+    h+='<tr><td class="name pz-nw">'+esc0(x[0])+'</td>'+
+      '<td class="name">'+esc0(x[1])+'</td>'+
+      '<td class="meta pz-nw">'+mnListTag(x[2])+'</td>'+
+      '<td class="name">'+(x[3]?'<b>'+esc0(x[3])+'</b>':'<span style="color:#94a3b8">—</span>')+'</td>'+
+      '<td class="meta pz-nw">'+mnLevelTag(x[4])+'</td>'+
+      '<td class="meta">'+(x[5]?esc0(x[5]):'<span style="color:#94a3b8">待补</span>')+'</td>'+
+      '<td class="meta pz-nw">'+(x[6]?'<span class="pz-tag ok">OB</span>':'—')+'</td>'+
+      '<td class="meta">'+esc0(x[7])+(d?' · '+esc0(d):'')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="tr-bar" style="margin-top:10px"><button class="link-btn" data-mnpg="prev"'+(MNG.page<=1?' disabled':'')+'>上一页</button>'+
+     '<button class="link-btn" data-mnpg="next"'+(MNG.page>=pages?' disabled':'')+'>下一页</button></div>';
+  box.innerHTML=h;
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-mn]");
+  if(b){e.preventDefault();mnRun(b.getAttribute("data-mn")==="0");return;}
+  var p=e.target.closest("[data-mnpg]");
+  if(p&&!p.disabled){e.preventDefault();MNG.page+=(p.getAttribute("data-mnpg")==="next"?1:-1);mnRender();return;}
+});
+document.addEventListener("keydown",function(e){
+  if(e.target&&e.target.id==="mnq"&&e.key==="Enter"){e.preventDefault();mnRun(false);}
+});
+
 /* ================= 高活原料目录（独立板块） ================= */
 var GH={loaded:false,loading:false,q:[],res:null,page:1,size:60};
 function ghLoad(cb){
