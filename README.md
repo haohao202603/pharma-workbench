@@ -13,7 +13,7 @@
 | `admin.html` | 管理后台（查看/导出本机登录与使用记录、账号清单） |
 | `credentials.js` | 账号表（仅存 加盐SHA-256 哈希，不含明文密码） |
 | `tool-credentials.html` | 账号生成工具（**只在本地打开使用，不要部署**） |
-| `_local_data/*.js` | 19 个数据包（工作台懒加载，必须与 HTML 同仓库同目录） |
+| `_local_data/*.js` | 20 个数据包（工作台懒加载，必须与 HTML 同仓库同目录） |
 
 ## 一、部署到 GitHub Pages
 
